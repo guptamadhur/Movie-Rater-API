@@ -1,6 +1,6 @@
 asgiref==3.13.0
 dj-database-url==3.1.2
-Django==5.2.20
+Django==6.1.4
 django-cors-headers==4.9.0
 django-filter==26.2
 djangorestframework==3.18.3
