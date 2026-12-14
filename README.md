@@ -1,6 +1,6 @@
 # Movie Rater API
 
-Movie Rater is a Django REST API for user registration, movie listings, and authenticated movie ratings. It requires Python 3.12 or newer; dependencies are pinned in `requirements.txt`.
+Movie Rater is a Django 6.1.4 REST API for user registration, movie listings, and authenticated movie ratings. It requires Python 3.12 or newer. Dependencies are pinned in `requirements.txt`.
 
 ## Local setup
 
@@ -17,7 +17,7 @@ python manage.py test
 python manage.py runserver
 ```
 
-`SECRET_KEY` is required. Set a stable value in the deployment environment. The API uses SQLite when `DATABASE_URL` is unset; set `DATABASE_URL` to use PostgreSQL. `DEBUG` defaults to `False`; set `DEBUG=True` only for local development. Before serving with Gunicorn and WhiteNoise, collect static files:
+`SECRET_KEY` is required. Set a stable value in the deployment environment. The API uses SQLite when `DATABASE_URL` is unset. Set `DATABASE_URL` to use PostgreSQL. `DEBUG` defaults to `False`. Set `DEBUG=True` only for local development. Before serving with Gunicorn and WhiteNoise, run the following command to collect static files.
 
 ```sh
 python manage.py collectstatic --noinput
@@ -25,7 +25,7 @@ python manage.py collectstatic --noinput
 
 ## API usage
 
-Register a user and obtain an authentication token:
+Register a user and obtain an authentication token.
 
 ```sh
 curl -X POST http://127.0.0.1:8000/api/users/ \
@@ -37,7 +37,7 @@ curl -X POST http://127.0.0.1:8000/auth/ \
   -d '{"username":"viewer","password":"choose-a-password"}'
 ```
 
-Include the returned token as `Authorization: Token <token>` for movie and rating endpoints. For example, list movies and rate a movie:
+Include the returned token as `Authorization: Token <token>` for movie and rating endpoints. For example, list movies and rate a movie.
 
 ```sh
 curl http://127.0.0.1:8000/api/movies/ \
@@ -49,4 +49,10 @@ curl -X POST http://127.0.0.1:8000/api/movies/1/rate_movie/ \
   -d '{"stars":5}'
 ```
 
-Ratings accept an integer from 1 to 5. A user can update their existing rating by submitting another rating for the same movie.
+Send a whole number from 1 to 5 for `stars`. A user can update their existing rating by submitting another rating for the same movie.
+
+## Verify the API
+
+Run `python -m pip check`, `python manage.py check` and `python manage.py test api`. The test creates a temporary movie and account, checks authentication and verifies that rating the same movie twice updates a single record.
+
+On a fresh database the movie list is empty. Run `python manage.py createsuperuser` and add a movie in [the admin](http://127.0.0.1:8000/admin/). Replace `1` in the example URL with its actual ID.
